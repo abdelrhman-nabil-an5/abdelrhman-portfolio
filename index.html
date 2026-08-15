@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdelrhman Nabil | Embedded Systems & Robotics</title>
+  <meta name="description" content="Portfolio of Abdelrhman Nabil – Computer Engineering Student specializing in Embedded Systems, Robotics and AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-soft: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: #334155;
+      --success: #34d399;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ========== NAV ========== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #0f172a !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.9;
+      color: #0f172a !important;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 24px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      gap: 60px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px 32px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .hero-info strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      flex: 0 0 320px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-box {
+      width: 280px;
+      height: 280px;
+      border-radius: 24px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-box::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 24px;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 80px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* ========== ABOUT ========== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-card .number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .stat-card .label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== SKILLS ========== */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .skill-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-card h3 .icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(56, 189, 248, 0.12);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* ========== EXPERIENCE ========== */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 36px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .timeline-company {
+      color: var(--accent);
+    }
+
+    .timeline-date {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-location {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .timeline-desc {
+      list-style: none;
+    }
+
+    .timeline-desc li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .timeline-desc li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ========== PROJECTS ========== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-img {
+      height: 180px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-body {
+      padding: 20px;
+    }
+
+    .project-body h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .project-tech span {
+      font-size: 0.78rem;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* ========== EDUCATION & CERTS ========== */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .edu-card, .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .edu-card h3, .cert-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .edu-card .meta, .cert-card .meta {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .edu-card ul {
+      list-style: none;
+    }
+
+    .edu-card li {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .edu-card li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .cert-list {
+      list-style: none;
+    }
+
+    .cert-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .cert-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cert-list .org {
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ========== CONTACT ========== */
+    .contact-section {
+      text-align: center;
+      padding-bottom: 100px;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px 32px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-box h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 100px;
+        gap: 40px;
+      }
+
+      .hero-visual {
+        flex: none;
+      }
+
+      .hero-buttons, .hero-info {
+        justify-content: center;
+      }
+
+      .about-grid, .edu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .avatar-box {
+        width: 220px;
+        height: 220px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">Abdelrhman<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Open to Internships</div>
+      <h1>Hi, I'm <span>Abdelrhman Nabil</span></h1>
+      <p class="hero-subtitle">
+        Computer Engineering student specializing in Embedded Systems, Robotics & AI.
+        Building real-world autonomous systems and hardware-software solutions.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="mailto:abdelrhman.23120246@muc.edu.eg" class="btn btn-outline">Contact Me</a>
+      </div>
+      <div class="hero-info">
+        <div>📍 <strong>Cairo, Egypt</strong></div>
+        <div>🎓 <strong>May University in Cairo</strong></div>
+        <div>📧 <strong>abdelrhman.23120246@muc.edu.eg</strong></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-box">
+        AN
+        <!-- استبدل الـ AN بصورة شخصية:
+        <img src="images/me.jpg" alt="Abdelrhman Nabil" style="width:100%;height:100%;object-fit:cover;">
+        -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <h2>About Me</h2>
+      <p>A bit more about my background and goals</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a <strong>Computer Engineering student</strong> at May University in Cairo with a strong passion for
+          <strong>Embedded Systems</strong>, <strong>Robotics</strong>, and <strong>AI</strong>.
+        </p>
+        <p>
+          I have hands-on experience working with microcontrollers (PIC, Arduino, ESP32), sensors (LiDAR, Ultrasonic),
+          and building autonomous robots. I also work with Python for data processing and computer vision.
+        </p>
+        <p>
+          Currently looking for an internship focused on <strong>hardware-software integration</strong> or
+          <strong>industrial automation</strong> where I can apply and grow my skills.
+        </p>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="number">6+</div>
+          <div class="label">Projects</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">2</div>
+          <div class="label">Internships</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">3.20</div>
+          <div class="label">GPA</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">2023</div>
+          <div class="label">Started Uni</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <h2>Technical Skills</h2>
+      <p>Technologies and tools I work with</p>
+    </div>
+    <div class="skills-container">
+      <div class="skill-card">
+        <h3><span class="icon">💻</span> Programming</h3>
+        <div class="skill-tags">
+          <span class="tag">C</span>
+          <span class="tag">C++</span>
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">OOP</span>
+          <span class="tag">MikroC</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">🤖</span> Embedded & Hardware</h3>
+        <div class="skill-tags">
+          <span class="tag">PIC (16/18)</span>
+          <span class="tag">ESP32</span>
+          <span class="tag">Arduino</span>
+          <span class="tag">LiDAR</span>
+          <span class="tag">Motor Drivers</span>
+          <span class="tag">Ultrasonic</span>
+          <span class="tag">Circuit Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">🛠️</span> Tools & Platforms</h3>
+        <div class="skill-tags">
+          <span class="tag">Linux</span>
+          <span class="tag">Proteus</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">AutoCAD</span>
+          <span class="tag">MATLAB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header">
+      <h2>Experience</h2>
+      <p>Internships and professional experience</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-title">
+            Robotics Research Intern · <span class="timeline-company">ORC Robotics</span>
+          </div>
+          <div class="timeline-date">Oct 2024 – Apr 2025</div>
+        </div>
+        <div class="timeline-location">Cairo, Egypt</div>
+        <ul class="timeline-desc">
+          <li>Researched electronic components and LiDAR sensors for autonomous robot navigation</li>
+          <li>Prepared technical datasheets and component documentation for the team</li>
+          <li>Tested microcontrollers and motor drivers to optimize robot mobility performance</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-title">
+            AI Intern · <span class="timeline-company">WE (Telecom Egypt)</span>
+          </div>
+          <div class="timeline-date">Jul – Aug 2025</div>
+        </div>
+        <div class="timeline-location">Cairo, Egypt</div>
+        <ul class="timeline-desc">
+          <li>Used Python for data preprocessing and cleaning to support ML model training</li>
+          <li>Worked on AI tasks related to telecom use-cases as part of a collaborative team</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <h2>Projects</h2>
+      <p>Some of the systems and robots I've built</p>
+    </div>
+    <div class="projects-grid">
+
+      <article class="project-card">
+        <div class="project-img">[ صورة المشروع ]</div>
+        <div class="project-body">
+          <h3>Self-Balancing Delivery Robot</h3>
+          <p>Autonomous delivery agent designed using the PEAS framework across multiple implementation phases, focusing on balance and navigation.</p>
+          <div class="project-tech">
+            <span>Robotics</span>
+            <span>Control Systems</span>
+            <span>PEAS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-img">[ صورة المشروع ]</div>
+        <div class="project-body">
+          <h3>Smart Wheelchair Prototype</h3>
+          <p>Voice-controlled wheelchair with ultrasonic sensors for obstacle avoidance and assisted navigation.</p>
+          <div class="project-tech">
+            <span>Arduino</span>
+            <span>Ultrasonic</span>
+            <span>Voice Control</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-img">[ صورة المشروع ]</div>
+        <div class="project-body">
+          <h3>Driver Drowsiness Detection</h3>
+          <p>Python + Computer Vision system that detects driver fatigue and triggers alerts. Exploring ESP32 integration for embedded use.</p>
+          <div class="project-tech">
+            <span>Python</span>
+            <span>OpenCV</span>
+            <span>ESP32</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-img">[ صورة المشروع ]</div>
+        <div class="project-body">
+          <h3>Autonomous Sumo & RC Robot</h3>
+          <p>Competitive sumo robot (Arduino + ultrasonic) and a Bluetooth-controlled mobile RC robot.</p>
+          <div class="project-tech">
+            <span>Arduino</span>
+            <span>Ultrasonic</span>
+            <span>Bluetooth</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-img">[ صورة المشروع ]</div>
+        <div class="project-body">
+          <h3>Multi-Mode LED Controller</h3>
+          <p>Lighting control system on PIC18F4550 using MikroC with PORTA pin multiplexing for multiple modes.</p>
+          <div class="project-tech">
+            <span>PIC18F4550</span>
+            <span>MikroC</span>
+            <span>Embedded C</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-img">[ صورة المشروع ]</div>
+        <div class="project-body">
+          <h3>Hospital Management System</h3>
+          <p>C++ application using data structures and algorithms for efficient hospital record management and querying.</p>
+          <div class="project-tech">
+            <span>C++</span>
+            <span>DSA</span>
+            <span>OOP</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTIFICATIONS -->
+  <section id="education">
+    <div class="section-header">
+      <h2>Education & Certifications</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>B.Sc. Computer Engineering</h3>
+        <div class="meta">May University in Cairo (MUC) · Sep 2023 – Present</div>
+        <div class="meta">GPA: 3.20 / 4.00</div>
+        <ul>
+          <li>Data Structures & Algorithms</li>
+          <li>Computer Networks</li>
+          <li>Software Engineering</li>
+          <li>Operating Systems</li>
+          <li>Artificial Intelligence</li>
+        </ul>
+      </div>
+      <div class="cert-card">
+        <h3>Certifications</h3>
+        <ul class="cert-list">
+          <li>
+            <span>Python Development & Software Testing</span>
+            <span class="org">Sprints</span>
+          </li>
+          <li>
+            <span>AI Training Program</span>
+            <span class="org">WE Telecom</span>
+          </li>
+          <li>
+            <span>Arduino Certification</span>
+            <span class="org">In Progress</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="contact-box">
+      <h2>Let's Connect</h2>
+      <p>I'm open to internship opportunities in Embedded Systems, Robotics, and Hardware-Software Integration.</p>
+      <div class="contact-buttons">
+        <a href="mailto:abdelrhman.23120246@muc.edu.eg" class="btn btn-primary">Send Email</a>
+        <a href="tel:+201557440072" class="btn btn-outline">+20 155 744 0072</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Abdelrhman Nabil · Embedded Systems & Robotics</p>
+  </footer>
+
+</body>
+</html>
